@@ -68,3 +68,44 @@ if st.button("Generate Quantum Random Numbers"):
         "This project uses Qiskit Aer simulation "
         "to demonstrate quantum randomness."
     )
+    import random
+import time
+
+st.divider()
+
+st.header("⚛️ Quantum vs Classical Comparison")
+
+if st.button("Compare Randomness"):
+
+    # Quantum random numbers
+    start = time.time()
+    quantum_bits = generate_random_bits(100)
+    quantum_time = time.time() - start
+
+    # Classical random numbers
+    start = time.time()
+    classical_bits = ''.join(
+        random.choice('01') for _ in range(100)
+    )
+    classical_time = time.time() - start
+
+    st.subheader("Quantum Randomness")
+    st.code(quantum_bits)
+
+    st.subheader("Classical Randomness")
+    st.code(classical_bits)
+
+    st.write("### Comparison Results")
+
+    col1, col2 = st.columns(2)
+
+    col1.metric("Quantum Zeros", quantum_bits.count("0"))
+    col2.metric("Classical Zeros", classical_bits.count("0"))
+
+    col1.metric("Quantum Time", f"{quantum_time:.4f} sec")
+    col2.metric("Classical Time", f"{classical_time:.4f} sec")
+
+    st.info(
+        "Quantum results use Qiskit Aer simulation. "
+        "Classical results use Python's random module."
+    )
